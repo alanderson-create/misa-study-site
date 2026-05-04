@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MISA Study Site | High School Biology Review</title>
+  <style>
+    :root{
+      --purple:#5b2a86;
+      --purple-dark:#3d1d5a;
+      --blue:#82d8f7;
+      --blue-soft:#e7f8ff;
+      --gold:#f6c445;
+      --gold-soft:#fff4cc;
+      --green:#18865a;
+      --red:#cc3f3f;
+      --ink:#202635;
+      --muted:#64748b;
+      --bg:#f8f5ff;
+      --card:#ffffff;
+      --shadow:0 14px 34px rgba(45,32,80,.13);
+      --radius:22px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(circle at 6% 0%, rgba(130,216,247,.5), transparent 28%),
+        radial-gradient(circle at 92% 7%, rgba(246,196,69,.38), transparent 24%),
+        linear-gradient(180deg,#fbfaff 0%,var(--bg) 100%);
+      line-height:1.55;
+    }
+
+    header{
+      background:linear-gradient(135deg,var(--purple),#7651b3 54%,#278eb8);
+      color:white;
+      padding:42px 18px 34px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    header::after{
+      content:"Phenomenon → Evidence → Reasoning";
+      position:absolute;
+      right:-25px;
+      bottom:10px;
+      font-weight:1000;
+      font-size:48px;
+      opacity:.08;
+      white-space:nowrap;
+    }
+
+    .wrap{width:min(1180px,92%);margin:0 auto}
+    .hero{
+      display:grid;
+      grid-template-columns:1.45fr .85fr;
+      gap:24px;
+      align-items:center;
+      position:relative;
+      z-index:1;
+    }
+
+    h1{font-size:clamp(2.2rem,6vw,4.8rem);line-height:1;margin:0 0 10px}
+    .subtitle{font-size:clamp(1rem,2vw,1.25rem);max-width:780px;margin:0;color:#eef8ff}
+    .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.26);padding:8px 12px;border-radius:999px;font-weight:800}
+
+    .student-card{
+      background:rgba(255,255,255,.17);
+      border:1px solid rgba(255,255,255,.27);
+      backdrop-filter:blur(8px);
+      border-radius:var(--radius);
+      padding:20px;
+      box-shadow:var(--shadow);
+    }
+
+    label{display:block;font-weight:900;margin-bottom:8px}
+    input[type="text"], textarea{
+      width:100%;
+      border:0;
+      border-radius:14px;
+      padding:14px 16px;
+      font-size:1rem;
+      outline:3px solid transparent;
+      font-family:inherit;
+    }
+    textarea{min-height:115px;border:2px solid #e6defb;resize:vertical;background:white}
+    input[type="text"]:focus, textarea:focus{outline-color:var(--gold)}
+    button{
+      border:0;
+      border-radius:999px;
+      padding:12px 18px;
+      font-weight:1000;
+      cursor:pointer;
+      background:var(--gold);
+      color:#2c2100;
+      transition:.2s transform,.2s box-shadow,.2s background;
+      box-shadow:0 7px 16px rgba(0,0,0,.12);
+      font-family:inherit;
+    }
+    button:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.16)}
+    button.secondary{background:white;color:var(--purple)}
+    button.blue{background:var(--blue);color:#07384a}
+    button:disabled{opacity:.58;cursor:not-allowed;transform:none}
+
+    nav{
+      position:sticky;
+      top:0;
+      z-index:5;
+      background:rgba(255,255,255,.93);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid #e8e0ff;
+    }
+    nav .wrap{display:flex;gap:10px;overflow:auto;padding:12px 0}
+    nav a{
+      text-decoration:none;
+      color:var(--purple);
+      font-weight:1000;
+      white-space:nowrap;
+      padding:8px 12px;
+      border-radius:999px;
+    }
+    nav a:hover{background:var(--gold-soft)}
+
+    section{padding:36px 0}
+    .section-title{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+    .badge{
+      background:var(--purple);
+      color:white;
+      width:38px;height:38px;
+      border-radius:12px;
+      display:grid;
+      place-items:center;
+      font-weight:1000;
+    }
+    h2{font-size:clamp(1.7rem,3vw,2.4rem);margin:0;color:var(--purple-dark)}
+    h3{margin:0 0 8px;color:var(--purple)}
+    h4{margin:16px 0 6px;color:var(--purple-dark)}
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+      border:1px solid #eee8ff;
+    }
+    .why{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .callout{
+      background:linear-gradient(135deg,var(--gold-soft),#fff);
+      border-left:8px solid var(--gold);
+      padding:18px;
+      border-radius:18px;
+      font-weight:750;
+    }
+
+    .topic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .topic-card{
+      background:white;
+      border:1px solid #e8e0ff;
+      border-radius:20px;
+      padding:18px;
+      box-shadow:0 8px 18px rgba(45,32,80,.08);
+    }
+    .topic-card strong{display:inline-block;color:var(--purple-dark);margin-bottom:6px;font-size:1.04rem}
+    .mini-tag{
+      display:inline-block;
+      background:var(--blue-soft);
+      color:#06506b;
+      border-radius:999px;
+      padding:4px 9px;
+      font-size:.78rem;
+      font-weight:1000;
+      margin-bottom:10px;
+    }
+    .remember{
+      margin-top:10px;
+      padding:10px;
+      border-radius:14px;
+      background:#faf7ff;
+      border:1px dashed #c7b6ee;
+      font-size:.94rem;
+    }
+
+    .set-card{
+      background:white;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      border:1px solid #e9e1ff;
+      overflow:hidden;
+      margin-bottom:22px;
+    }
+    .set-header{
+      background:linear-gradient(135deg,#fff,var(--blue-soft));
+      border-bottom:1px solid #e9e1ff;
+      padding:20px;
+    }
+    .set-header p{margin:6px 0}
+    .dimension-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .dimension{
+      padding:6px 10px;
+      border-radius:999px;
+      background:#f5efff;
+      color:var(--purple-dark);
+      font-size:.84rem;
+      font-weight:1000;
+      border:1px solid #dacdf6;
+    }
+    .stimulus{
+      padding:20px;
+      background:#fff;
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:18px;
+      border-bottom:1px solid #eee8ff;
+    }
+    .stimulus-box{
+      background:#faf7ff;
+      border:1px solid #e2d8fb;
+      border-radius:18px;
+      padding:16px;
+    }
+    .data-table{
+      width:100%;
+      border-collapse:collapse;
+      overflow:hidden;
+      border-radius:14px;
+      font-size:.95rem;
+      background:white;
+    }
+    .data-table th{background:var(--purple);color:white}
+    .data-table th,.data-table td{padding:10px;border:1px solid #e6defb;text-align:left}
+    .figure{
+      display:grid;
+      gap:8px;
+      padding:14px;
+      border-radius:16px;
+      background:#fff;
+      border:1px solid #e6defb;
+    }
+    .bar-row{display:grid;grid-template-columns:130px 1fr 44px;gap:8px;align-items:center;font-size:.9rem}
+    .bar-track{height:16px;background:#e8e0ff;border-radius:999px;overflow:hidden}
+    .bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--blue));border-radius:999px}
+    .items{padding:20px;display:grid;gap:16px}
+    .item{
+      border:1px solid #e8e0ff;
+      border-radius:18px;
+      padding:16px;
+      background:#fff;
+    }
+    .item-type{
+      display:inline-block;
+      background:var(--gold-soft);
+      color:#5a4100;
+      border-radius:999px;
+      padding:4px 9px;
+      font-weight:1000;
+      font-size:.8rem;
+      margin-bottom:8px;
+    }
+    .options{display:grid;gap:9px;margin:12px 0}
+    .option{
+      display:flex;
+      gap:8px;
+      align-items:flex-start;
+      padding:10px 12px;
+      border:2px solid #e6defb;
+      border-radius:14px;
+      cursor:pointer;
+      background:#fff;
+    }
+    .option:hover{background:#faf7ff}
+    .feedback{font-weight:900;min-height:26px;margin-top:8px}
+    .correct{color:var(--green)}
+    .incorrect{color:var(--red)}
+    .hint{color:var(--muted);font-size:.94rem}
+
+    .quiz-shell{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+    .progress-wrap{background:#e8e0ff;border-radius:999px;height:18px;overflow:hidden;margin:14px 0}
+    .progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--blue));transition:width .35s ease}
+    .quiz-meta{display:flex;justify-content:space-between;gap:10px;font-weight:1000;color:var(--purple-dark)}
+    .quiz-option{
+      display:block;
+      width:100%;
+      text-align:left;
+      background:#fff;
+      color:var(--ink);
+      border:2px solid #e6defb;
+      box-shadow:none;
+      border-radius:16px;
+      margin:10px 0;
+    }
+    .quiz-option.selected{border-color:var(--purple);background:#f4efff}
+    .quiz-option.good{border-color:var(--green);background:#eafaf2}
+    .quiz-option.bad{border-color:var(--red);background:#fff0f0}
+    .score-box{
+      background:linear-gradient(180deg,#ffffff,#f8f4ff);
+      border-radius:var(--radius);
+      padding:20px;
+      border:1px solid #e8e0ff;
+      box-shadow:var(--shadow);
+      position:sticky;
+      top:80px;
+    }
+    .big-score{font-size:3rem;line-height:1;font-weight:1000;color:var(--purple)}
+    .leaderboard{padding:0;margin:10px 0 0;list-style:none}
+    .leaderboard li{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      padding:10px;
+      border-radius:14px;
+      background:#fff;
+      border:1px solid #efe8ff;
+      margin-bottom:8px;
+      font-weight:850;
+    }
+    .end-screen{
+      display:none;
+      margin-top:18px;
+      background:linear-gradient(135deg,var(--purple),#2a9ec6);
+      color:white;
+      border-radius:var(--radius);
+      padding:22px;
+    }
+    .end-screen h3{color:white;font-size:1.7rem}
+    footer{margin-top:34px;padding:26px 0;text-align:center;color:var(--muted);font-weight:750}
+
+    @media (max-width:950px){
+      .hero,.why,.quiz-shell,.stimulus{grid-template-columns:1fr}
+      .topic-grid{grid-template-columns:repeat(2,1fr)}
+      .score-box{position:static}
+    }
+    @media (max-width:640px){
+      .topic-grid{grid-template-columns:1fr}
+      .card,.topic-card,.item,.stimulus,.set-header{padding:16px}
+      .bar-row{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <div>
+        <h1>MISA Study Site</h1>
+        <p class="subtitle">A Biology review built around MISA-style thinking: real-world phenomena, connected item sets, evidence from stimulus materials, and science reasoning.</p>
+        <div class="pill-row">
+          <span class="pill">Stimulus-Based</span>
+          <span class="pill">Evidence + Reasoning</span>
+          <span class="pill">Models & Data</span>
+          <span class="pill">Biology Review</span>
+        </div>
+      </div>
+      <div class="student-card">
+        <label for="studentName">Student name</label>
+        <input id="studentName" type="text" placeholder="Type your name..." />
+        <p id="welcomeText">Enter your name to personalize your score tracker.</p>
+        <button onclick="saveName()">Save Name</button>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <div class="wrap">
+      <a href="#why">Why This Matters</a>
+      <a href="#topics">Key Topics</a>
+      <a href="#practice">MISA Practice Sets</a>
+      <a href="#quiz">MISA Quiz</a>
+      <a href="#tracker">Score Tracker</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="why">
+      <div class="section-title"><span class="badge">1</span><h2>Why This Matters</h2></div>
+      <div class="why">
+        <div class="card">
+          <h3>MISA is not just vocabulary.</h3>
+          <p>On LS MISA, questions are usually grouped into <strong>item sets</strong>. Each set begins with a <strong>stimulus</strong>, such as a short passage, data table, graph, model, or figure. The questions are connected and ask you to use evidence from the stimulus to explain a science phenomenon.</p>
+        </div>
+        <div class="callout">
+          Winning strategy: Read the phenomenon first. Then ask, “What evidence is provided?” and “Which Biology idea explains that evidence?”
+        </div>
+      </div>
+    </section>
+
+    <section id="topics">
+      <div class="section-title"><span class="badge">2</span><h2>Key Topics Review</h2></div>
+      <div class="topic-grid" id="topicGrid"></div>
+    </section>
+
+    <section id="practice">
+      <div class="section-title"><span class="badge">3</span><h2>Practice Questions: MISA-Style Item Sets</h2></div>
+      <p class="card">Each item set below includes a real-world phenomenon, stimulus information, connected questions, multiple-choice checks, and constructed-response writing. Use the provided evidence, not just memory.</p>
+      <div id="practiceSets"></div>
+    </section>
+
+    <section id="quiz">
+      <div class="section-title"><span class="badge">4</span><h2>Interactive Quiz: MISA-Style Item Set</h2></div>
+      <div class="quiz-shell">
+        <div class="card">
+          <div class="set-header" style="margin:-22px -22px 18px;border-radius:22px 22px 0 0;">
+            <h3>Phenomenon: A Lake Changes After Heavy Fertilizer Runoff</h3>
+            <p>After several weeks of heavy rain, fertilizer washed from nearby lawns into a lake. Students collected data to explain why fish were seen near the surface and why the water became cloudy and green.</p>
+            <div class="dimension-row">
+              <span class="dimension">SEP: Analyzing Data</span>
+              <span class="dimension">DCI: Ecosystems / Matter & Energy</span>
+              <span class="dimension">CCC: Cause and Effect</span>
+            </div>
+          </div>
+
+          <div class="stimulus-box">
+            <h4>Stimulus Data</h4>
+            <table class="data-table">
+              <tr><th>Week</th><th>Nitrate Level</th><th>Algae Amount</th><th>Dissolved Oxygen</th><th>Fish Observed</th></tr>
+              <tr><td>1</td><td>Low</td><td>Low</td><td>High</td><td>Many swimming normally</td></tr>
+              <tr><td>2</td><td>Medium</td><td>Medium</td><td>Medium</td><td>Some near surface</td></tr>
+              <tr><td>3</td><td>High</td><td>High</td><td>Low</td><td>Many near surface</td></tr>
+            </table>
+          </div>
+
+          <div class="quiz-meta">
+            <span id="quizCount">Item 1 of 10</span>
+            <span id="encouragement">Use the stimulus!</span>
+          </div>
+          <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+          <span class="item-type" id="quizType">Multiple Choice</span>
+          <h3 id="quizQuestion"></h3>
+          <div id="quizOptions"></div>
+          <textarea id="quizText" style="display:none;" placeholder="Write 2-4 sentences. Use evidence from the table."></textarea>
+          <p class="feedback" id="quizFeedback"></p>
+          <button id="checkQuizBtn" onclick="checkQuizAnswer()">Check Answer</button>
+          <button id="nextQuizBtn" class="blue" onclick="nextQuestion()" style="display:none;">Next Item</button>
+          <div class="end-screen" id="endScreen">
+            <h3 id="endTitle"></h3>
+            <p id="endMessage"></p>
+            <button onclick="restartQuiz()">Retake Quiz</button>
+          </div>
+        </div>
+
+        <aside class="score-box" id="tracker">
+          <h3>Score Tracker</h3>
+          <p id="trackerName">Student: Guest</p>
+          <div class="big-score"><span id="scoreNow">0</span>/<span id="scoreTotal">10</span></div>
+          <p id="scoreNote">Answer items to build your score.</p>
+          <h3>Leaderboard Style</h3>
+          <ul class="leaderboard" id="leaderboard">
+            <li><span>No scores yet</span><span>—</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Classroom-ready single-page LS MISA Biology review site • Plain HTML, CSS, and JavaScript • No external files
+  </footer>
+
+  <script>
+    const topics = [
+      ["DNA Structure","Genetics","DNA is a double helix made of nucleotides. The base pairs are A-T and C-G. DNA stores instructions for traits.","DNA is like an instruction manual inside cells."],
+      ["Protein Synthesis","Cells","Genes are sections of DNA that code for proteins. Proteins help build cell structures and control cell processes.","DNA → RNA → Protein is the big idea."],
+      ["Body Organization","Structure & Function","Multicellular organisms are organized from cells to tissues, organs, organ systems, and the whole organism.","Small parts work together to make larger systems function."],
+      ["Interacting Body Systems","Human Body","Body systems work together. Respiratory and circulatory systems move oxygen to cells; digestive and circulatory systems move nutrients.","One system often depends on another system."],
+      ["Feedback Mechanisms","Homeostasis","Feedback loops help organisms respond to change. Negative feedback returns conditions toward normal.","Example: sweating cools the body when temperature rises."],
+      ["Homeostasis","Regulation","Homeostasis means maintaining stable internal conditions even when the outside environment changes.","Cells and organisms survive by keeping balance."],
+      ["Photosynthesis","Energy","Plants use light, carbon dioxide, and water to make glucose and oxygen.","Photosynthesis stores energy in sugar."],
+      ["Macromolecules","Matter","Carbon-based molecules include carbohydrates, lipids, proteins, and nucleic acids. They build living things and store energy.","Carbon is important because it bonds in many ways."],
+      ["Cellular Respiration","Energy","Cells break down glucose to release usable energy, often using oxygen and producing carbon dioxide and water.","Respiration releases energy from food."],
+      ["Aerobic & Anaerobic Energy","Energy Flow","Aerobic respiration uses oxygen and makes more ATP. Anaerobic processes happen without oxygen and make less ATP.","Oxygen usually means more energy can be released."],
+      ["Matter & Energy in Ecosystems","Ecosystems","Energy flows from producers to consumers and decomposers. Matter cycles through organisms and the environment.","Energy flows; matter cycles."],
+      ["Biogeochemical Cycles","Earth Systems","Photosynthesis removes carbon dioxide from the air. Respiration returns carbon dioxide to the air.","Carbon moves between living and nonliving parts of Earth."],
+      ["Limiting Factors","Populations","Food, water, space, predators, disease, and sunlight can limit population growth.","A limiting factor slows or stops growth."],
+      ["Carrying Capacity","Populations","Carrying capacity is the maximum population size an environment can support over time.","Populations may rise, fall, and level off."],
+      ["Biodiversity & Populations","Ecosystems","Biodiversity is the variety of life in an area. Higher biodiversity can make ecosystems more stable.","More variety can mean more ways to survive change."],
+      ["Ecosystem Stability","Interactions","Predation, competition, mutualism, and resource changes can affect stability.","Changing one population can affect many others."],
+      ["Human Impacts","Environment","Pollution, habitat loss, invasive species, and climate change can reduce biodiversity.","Human choices can disrupt ecosystems."],
+      ["Group Behavior","Survival","Some organisms live or act in groups to find food, avoid predators, migrate, or raise young.","Group behavior can improve survival and reproduction."],
+      ["Mitigation Solutions","Environment","Solutions include habitat restoration, protected areas, reducing pollution, and sustainable resource use.","Good solutions reduce harm while meeting human needs."],
+      ["Mitosis","Cell Division","Mitosis makes genetically identical body cells for growth, repair, and replacement.","Mitosis keeps the same DNA in new body cells."],
+      ["Cell Differentiation","Development","Cells can have the same DNA but become different cell types because different genes are expressed.","Same DNA, different jobs."],
+      ["DNA, Chromosomes & Traits","Inheritance","Chromosomes are long DNA molecules. Genes on chromosomes carry instructions that influence inherited traits.","Genes are located on chromosomes."],
+      ["Genetic Variation","Inheritance","Variation can come from mutations and sexual reproduction. Some variations are inherited.","Variation gives populations differences."],
+      ["Expressed Traits","Populations","Traits in a population can vary because of genes and environment. Data may show trait distributions.","Look for patterns in graphs and tables."],
+      ["Common Ancestry","Evolution","Similar structures, DNA, and fossils can suggest that species share common ancestors.","Related organisms often share evidence."],
+      ["Biological Evolution","Evolution","Evolution is change in inherited traits of populations over generations.","Populations evolve, not individual organisms."],
+      ["Evidence for Evolution","Evidence","Fossils, DNA, anatomy, embryology, and geographic patterns provide evidence for evolution.","Stronger claims need stronger evidence."],
+      ["Natural Selection","Evolution","Individuals with helpful inherited traits may survive and reproduce more, making those traits more common.","Environment selects; organisms do not choose to adapt."],
+      ["Adaptations","Evolution","Adaptations are inherited traits that increase survival or reproduction in a specific environment.","An adaptation is useful in a particular environment."],
+      ["Speciation","Evolution","Speciation happens when populations become different enough over time that they form new species.","Isolation and accumulated differences can lead to new species."]
+    ];
+
+    const practiceSets = [
+      {
+        title:"Item Set 1: Why Did the Yeast Balloon Inflate?",
+        phenomenon:"Students mixed yeast, warm water, and sugar in a bottle and placed a balloon over the top. After 20 minutes, the balloon inflated even though no one blew air into it.",
+        dimensions:["SEP: Developing Explanations","DCI: Cellular Respiration","CCC: Matter and Energy"],
+        stimulusText:"Yeast are single-celled organisms. When yeast cells break down sugar, they release energy and produce a gas. Students tested three bottles.",
+        table:[
+          ["Bottle","Sugar Added","Temperature","Balloon Size After 20 min"],
+          ["A","No","Warm","No change"],
+          ["B","Yes","Cold","Small"],
+          ["C","Yes","Warm","Large"]
+        ],
+        figure:null,
+        items:[
+          {
+            type:"Multiple Choice",
+            q:"Which claim is best supported by the data?",
+            choices:["Yeast needs sugar and warmth to produce the most gas.","Cold temperature always kills yeast immediately.","Sugar prevents yeast from releasing gas.","The balloon inflated because oxygen entered the bottle."],
+            answer:0,
+            feedback:"Bottle C had sugar and warmth and produced the largest balloon, showing the most gas."
+          },
+          {
+            type:"Constructed Response",
+            q:"Explain what evidence supports the idea that yeast cells used sugar during cellular respiration. Use at least two pieces of evidence from the table.",
+            keywords:["sugar","warm","large","balloon","gas","bottle c","no change","bottle a"],
+            sample:"A strong response says Bottle C had sugar and warm water and made a large balloon, showing gas was produced. Bottle A had no sugar and showed no change, which supports that sugar was needed.",
+            feedback:"Good evidence to include: Bottle C had sugar and warm water and made the largest balloon; Bottle A had no sugar and did not change."
+          }
+        ]
+      },
+      {
+        title:"Item Set 2: Why Are Some Island Lizards Better at Surviving?",
+        phenomenon:"A hurricane moved some lizards from one island to another. Years later, students noticed that more lizards on the new island had longer legs than the original population.",
+        dimensions:["SEP: Analyzing Data","DCI: Natural Selection / Adaptations","CCC: Cause and Effect"],
+        stimulusText:"The new island had wider tree trunks and fewer low bushes. Lizards with longer legs could climb and escape predators more quickly.",
+        table:[
+          ["Population","Average Leg Length","Survival Rate"],
+          ["Original island before hurricane","Shorter","Medium"],
+          ["New island, Year 1","Mixed","Medium"],
+          ["New island, Year 10","Longer","High"]
+        ],
+        figure:[
+          ["Short legs",35],
+          ["Medium legs",55],
+          ["Long legs",82]
+        ],
+        items:[
+          {
+            type:"Multiple Choice",
+            q:"Which explanation best connects the environment to the change in leg length?",
+            choices:["Lizards chose to grow longer legs because they wanted to climb.","Longer-legged lizards likely survived and reproduced more on the new island.","The hurricane caused every lizard to mutate in the same way.","Short-legged lizards turned into a different species in one generation."],
+            answer:1,
+            feedback:"Natural selection happens when individuals with helpful inherited traits survive and reproduce more."
+          },
+          {
+            type:"Constructed Response",
+            q:"Use evidence from the stimulus to explain why longer legs may be an adaptation on the new island.",
+            keywords:["wider","tree","trunks","predators","survival","longer","high","escape"],
+            sample:"A strong response says the new island had wider tree trunks and fewer low bushes, so lizards with longer legs could climb and escape predators. The table shows the Year 10 population had longer legs and a high survival rate.",
+            feedback:"Use both environment evidence and survival evidence: wider tree trunks/fewer bushes plus high survival for longer-legged lizards."
+          }
+        ]
+      },
+      {
+        title:"Item Set 3: Why Did a Pond Food Web Change?",
+        phenomenon:"A pond near a construction site became cloudy. Over time, plant growth decreased and the number of small fish dropped.",
+        dimensions:["SEP: Using Models","DCI: Ecosystems / Matter & Energy","CCC: Systems and System Models"],
+        stimulusText:"Cloudy water blocked sunlight. Aquatic plants need sunlight for photosynthesis. Small fish eat tiny organisms that depend on plants.",
+        table:[
+          ["Condition","Sunlight Reaching Plants","Plant Growth","Small Fish Population"],
+          ["Before construction","High","High","High"],
+          ["During construction","Low","Low","Medium"],
+          ["After several months","Very low","Very low","Low"]
+        ],
+        figure:[
+          ["Before",90],
+          ["During",45],
+          ["After",18]
+        ],
+        items:[
+          {
+            type:"Multiple Choice",
+            q:"What is the most likely limiting factor for the aquatic plants?",
+            choices:["Amount of sunlight","Number of chromosomes","Amount of fur","Type of blood cells"],
+            answer:0,
+            feedback:"The stimulus states cloudy water blocked sunlight, and plant growth decreased."
+          },
+          {
+            type:"Constructed Response",
+            q:"Explain how a decrease in sunlight could affect matter and energy flow in the pond ecosystem. Use evidence from the table.",
+            keywords:["sunlight","plants","photosynthesis","fish","low","energy","food","decreased"],
+            sample:"A strong response says less sunlight reduced photosynthesis, so plant growth dropped from high to very low. Because plants support organisms in the food web, fewer plants meant less food/energy available, and the small fish population also decreased.",
+            feedback:"Connect sunlight → photosynthesis/plants → food/energy → fish population."
+          }
+        ]
+      },
+      {
+        title:"Item Set 4: Why Are Muscle Cells and Nerve Cells Different?",
+        phenomenon:"A student observes muscle cells and nerve cells from the same animal. The cells look different and do different jobs, but both came from the same original fertilized egg cell.",
+        dimensions:["SEP: Using Models","DCI: Mitosis / Differentiation / DNA","CCC: Structure and Function"],
+        stimulusText:"Most body cells in an organism contain the same DNA. During development, cells divide by mitosis. Later, different cells use different genes, allowing them to become specialized.",
+        table:[
+          ["Cell Type","Same DNA?","Genes Used Most","Main Function"],
+          ["Muscle cell","Yes","Muscle protein genes","Movement"],
+          ["Nerve cell","Yes","Signal protein genes","Communication"],
+          ["Skin cell","Yes","Barrier protein genes","Protection"]
+        ],
+        figure:null,
+        items:[
+          {
+            type:"Multiple Choice",
+            q:"Which statement best explains why the cells have different structures?",
+            choices:["They have completely different DNA.","They use different genes from the same DNA.","Only nerve cells have chromosomes.","Mitosis removes DNA from specialized cells."],
+            answer:1,
+            feedback:"Differentiation occurs when cells use different genes from the same DNA."
+          },
+          {
+            type:"Constructed Response",
+            q:"Use evidence from the table to explain how cells can have the same DNA but different functions.",
+            keywords:["same dna","genes","muscle","nerve","movement","communication","different"],
+            sample:"A strong response says the table shows muscle, nerve, and skin cells all have the same DNA, but they use different genes. Muscle cells use muscle protein genes for movement, while nerve cells use signal protein genes for communication.",
+            feedback:"Name at least two cell types and connect genes used to function."
+          }
+        ]
+      }
+    ];
+
+    const quiz = [
+      {type:"MC", q:"Based on the lake stimulus, which factor most likely increased first after heavy rain?", choices:["Nitrate level from fertilizer runoff","Fish reproduction rate","Amount of oxygen in the water","Number of predators"], answer:0},
+      {type:"MC", q:"Which pattern in the data best supports that algae growth increased?", choices:["Nitrates changed from high to low.","Dissolved oxygen stayed high every week.","Algae amount changed from low to high over three weeks.","Fish were never observed near the surface."], answer:2},
+      {type:"CR", q:"Constructed Response: Explain how fertilizer runoff could cause fish to move near the surface. Use evidence from the table.", keywords:["nitrate","algae","oxygen","low","surface","week 3","high"], sample:"A strong response says nitrate levels increased to high by Week 3, which was connected to high algae. The table also shows dissolved oxygen became low and many fish were near the surface, so fish may have moved there to get more oxygen."},
+      {type:"MC", q:"Which statement best describes the role of algae in matter and energy flow?", choices:["Algae are producers that can use photosynthesis.","Algae are genes that code for proteins.","Algae are chromosomes found in fish.","Algae are nonliving limiting factors only."], answer:0},
+      {type:"MC", q:"Which change would most directly help reduce the harmful algal bloom?", choices:["Increase fertilizer runoff","Reduce nutrients entering the lake","Remove all producers from the lake","Add more cloudy water"], answer:1},
+      {type:"CR", q:"Constructed Response: Choose a solution to reduce the lake problem and justify it using the stimulus data.", keywords:["reduce","fertilizer","nitrate","runoff","algae","oxygen","solution","lake"], sample:"A strong response suggests reducing fertilizer runoff or planting buffer plants near the lake. This would lower nitrate entering the water, which could reduce algae growth and help dissolved oxygen stay higher."},
+      {type:"MC", q:"Which body system comparison is most similar to fish needing oxygen from water?", choices:["Human respiratory and circulatory systems moving oxygen to cells","Human skeletal system making hormones","Human skin turning sunlight into genes","Human muscles producing chromosomes"], answer:0},
+      {type:"MC", q:"If dissolved oxygen remains low for many weeks, what is a likely effect on carrying capacity for fish?", choices:["Carrying capacity for fish may decrease.","Carrying capacity must become unlimited.","Fish will stop needing energy.","All fish will immediately adapt in one generation."], answer:0},
+      {type:"MC", q:"Which crosscutting concept is most clearly shown by fertilizer runoff leading to algae growth and low oxygen?", choices:["Cause and effect","Scale only","Randomness only","No relationship"], answer:0},
+      {type:"CR", q:"Constructed Response: Write a CER statement explaining the lake phenomenon. Include a claim, evidence from the table, and reasoning using Biology ideas.", keywords:["claim","evidence","nitrate","algae","oxygen","fish","photosynthesis","respiration","runoff"], sample:"A strong CER claims fertilizer runoff changed the lake ecosystem. Evidence: nitrate went from low to high, algae went from low to high, oxygen went from high to low, and fish moved near the surface. Reasoning: extra nutrients can increase algae; organisms use oxygen during respiration, and low oxygen stresses fish."}
+    ];
+
+    let studentName = "Guest";
+    let current = 0;
+    let selected = null;
+    let score = 0;
+    let answered = false;
+    let board = [];
+
+    function renderTopics(){
+      document.getElementById("topicGrid").innerHTML = topics.map(t => `
+        <article class="topic-card">
+          <span class="mini-tag">${t[1]}</span>
+          <strong>${t[0]}</strong>
+          <p>${t[2]}</p>
+          <div class="remember">${t[3]}</div>
+        </article>
+      `).join("");
+    }
+
+    function makeTable(rows){
+      return `<table class="data-table">${rows.map((r,i)=>`<tr>${r.map(c=>i===0?`<th>${c}</th>`:`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`;
+    }
+
+    function makeFigure(data){
+      if(!data) return "";
+      return `<div class="figure"><strong>Figure: Relative Measurement</strong>${data.map(d=>`
+        <div class="bar-row"><span>${d[0]}</span><div class="bar-track"><div class="bar-fill" style="width:${d[1]}%"></div></div><span>${d[1]}%</span></div>
+      `).join("")}</div>`;
+    }
+
+    function renderPracticeSets(){
+      const container = document.getElementById("practiceSets");
+      container.innerHTML = practiceSets.map((set,si)=>`
+        <article class="set-card">
+          <div class="set-header">
+            <h3>${set.title}</h3>
+            <p><strong>Phenomenon:</strong> ${set.phenomenon}</p>
+            <div class="dimension-row">${set.dimensions.map(d=>`<span class="dimension">${d}</span>`).join("")}</div>
+          </div>
+          <div class="stimulus">
+            <div class="stimulus-box">
+              <h4>Stimulus</h4>
+              <p>${set.stimulusText}</p>
+              ${makeTable(set.table)}
+            </div>
+            <div class="stimulus-box">
+              <h4>Model / Figure</h4>
+              ${set.figure ? makeFigure(set.figure) : "<p class='hint'>Use the data table as the main model. Look for patterns across rows and connect structure to function.</p>"}
+            </div>
+          </div>
+          <div class="items">
+            ${set.items.map((item,ii)=>`
+              <div class="item">
+                <span class="item-type">${item.type}</span>
+                <p><strong>${ii+1}. ${item.q}</strong></p>
+                ${item.type === "Multiple Choice" ? `
+                  <div class="options">
+                    ${item.choices.map((c,ci)=>`
+                      <label class="option"><input type="radio" name="set${si}item${ii}" value="${ci}"> ${c}</label>
+                    `).join("")}
+                  </div>
+                ` : `
+                  <textarea id="cr_${si}_${ii}" placeholder="Write 2-4 sentences. Use evidence from the stimulus."></textarea>
+                  <p class="hint">Tip: Use sentence frames like “The evidence shows…” and “This supports the claim because…”</p>
+                `}
+                <button onclick="checkPracticeItem(${si},${ii})">Check Answer</button>
+                <p class="feedback" id="fb_${si}_${ii}"></p>
+              </div>
+            `).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function checkPracticeItem(si,ii){
+      const item = practiceSets[si].items[ii];
+      const fb = document.getElementById(`fb_${si}_${ii}`);
+      if(item.type === "Multiple Choice"){
+        const chosen = document.querySelector(`input[name="set${si}item${ii}"]:checked`);
+        if(!chosen){
+          fb.className = "feedback incorrect";
+          fb.textContent = "Choose an answer first.";
+          return;
+        }
+        if(Number(chosen.value) === item.answer){
+          fb.className = "feedback correct";
+          fb.textContent = "Correct! " + item.feedback;
+        } else {
+          fb.className = "feedback incorrect";
+          fb.textContent = "Not yet. Go back to the stimulus and look for the evidence pattern.";
+        }
+      } else {
+        const text = document.getElementById(`cr_${si}_${ii}`).value.toLowerCase();
+        const hits = item.keywords.filter(k => text.includes(k)).length;
+        if(text.trim().length < 40){
+          fb.className = "feedback incorrect";
+          fb.textContent = "Add more detail. Try using evidence from the table plus a Biology idea.";
+        } else if(hits >= 3){
+          fb.className = "feedback correct";
+          fb.textContent = "Strong start! " + item.feedback + " Sample idea: " + item.sample;
+        } else {
+          fb.className = "feedback incorrect";
+          fb.textContent = "You wrote enough, but add clearer evidence words from the stimulus. " + item.feedback;
+        }
+      }
+    }
+
+    function saveName(){
+      const input = document.getElementById("studentName").value.trim();
+      studentName = input || "Guest";
+      document.getElementById("welcomeText").textContent = `Welcome, ${studentName}! Your score tracker is ready.`;
+      document.getElementById("trackerName").textContent = `Student: ${studentName}`;
+    }
+
+    function loadQuiz(){
+      answered = false;
+      selected = null;
+      document.getElementById("scoreTotal").textContent = quiz.length;
+      document.getElementById("quizCount").textContent = `Item ${current+1} of ${quiz.length}`;
+      document.getElementById("quizQuestion").textContent = quiz[current].q;
+      document.getElementById("quizFeedback").textContent = "";
+      document.getElementById("quizFeedback").className = "feedback";
+      document.getElementById("checkQuizBtn").style.display = "inline-block";
+      document.getElementById("nextQuizBtn").style.display = "none";
+      document.getElementById("progressBar").style.width = `${(current/quiz.length)*100}%`;
+      document.getElementById("encouragement").textContent = encouragementText();
+      document.getElementById("quizType").textContent = quiz[current].type === "MC" ? "Multiple Choice" : "Constructed Response";
+      const optionsDiv = document.getElementById("quizOptions");
+      const textArea = document.getElementById("quizText");
+      if(quiz[current].type === "MC"){
+        textArea.style.display = "none";
+        textArea.value = "";
+        optionsDiv.style.display = "block";
+        optionsDiv.innerHTML = quiz[current].choices.map((choice,i)=>`
+          <button class="quiz-option" onclick="selectOption(${i})">${choice}</button>
+        `).join("");
+      } else {
+        optionsDiv.innerHTML = "";
+        optionsDiv.style.display = "none";
+        textArea.style.display = "block";
+        textArea.value = "";
+      }
+    }
+
+    function selectOption(i){
+      if(answered) return;
+      selected = i;
+      document.querySelectorAll(".quiz-option").forEach((btn,idx)=>{
+        btn.classList.toggle("selected", idx === i);
+      });
+    }
+
+    function checkQuizAnswer(){
+      const item = quiz[current];
+      const fb = document.getElementById("quizFeedback");
+
+      if(item.type === "MC"){
+        if(selected === null){
+          fb.className = "feedback incorrect";
+          fb.textContent = "Pick an answer first. Use the stimulus!";
+          return;
+        }
+        answered = true;
+        const correct = item.answer;
+        document.querySelectorAll(".quiz-option").forEach((btn,idx)=>{
+          btn.disabled = true;
+          if(idx === correct) btn.classList.add("good");
+          if(idx === selected && selected !== correct) btn.classList.add("bad");
+        });
+        if(selected === correct){
+          score++;
+          fb.className = "feedback correct";
+          fb.textContent = "Correct — you’re using evidence like a scientist!";
+        } else {
+          fb.className = "feedback incorrect";
+          fb.textContent = `Not quite. The best answer is: ${item.choices[correct]}.`;
+        }
+      } else {
+        const text = document.getElementById("quizText").value.toLowerCase();
+        const hits = item.keywords.filter(k => text.includes(k)).length;
+        answered = true;
+        if(text.trim().length < 45){
+          fb.className = "feedback incorrect";
+          fb.textContent = "Add more detail before moving on. Include a claim, evidence from the table, and reasoning.";
+          answered = false;
+          return;
+        }
+        if(hits >= 3){
+          score++;
+          fb.className = "feedback correct";
+          fb.textContent = "Good constructed response! You included useful evidence. Sample idea: " + item.sample;
+        } else {
+          fb.className = "feedback incorrect";
+          fb.textContent = "You wrote enough, but the evidence is not specific yet. Sample idea: " + item.sample;
+        }
+        document.getElementById("quizText").disabled = true;
+      }
+
+      document.getElementById("scoreNow").textContent = score;
+      document.getElementById("scoreNote").textContent = scoreNote();
+      document.getElementById("checkQuizBtn").style.display = "none";
+      document.getElementById("nextQuizBtn").style.display = "inline-block";
+      document.getElementById("progressBar").style.width = `${((current+1)/quiz.length)*100}%`;
+    }
+
+    function nextQuestion(){
+      if(quiz[current].type === "CR") document.getElementById("quizText").disabled = false;
+      current++;
+      if(current >= quiz.length) finishQuiz();
+      else loadQuiz();
+    }
+
+    function finishQuiz(){
+      document.getElementById("quizQuestion").textContent = "MISA-style item set complete!";
+      document.getElementById("quizOptions").innerHTML = "";
+      document.getElementById("quizOptions").style.display = "block";
+      document.getElementById("quizText").style.display = "none";
+      document.getElementById("quizFeedback").textContent = "";
+      document.getElementById("checkQuizBtn").style.display = "none";
+      document.getElementById("nextQuizBtn").style.display = "none";
+      document.getElementById("quizCount").textContent = `Finished ${quiz.length} items`;
+      document.getElementById("progressBar").style.width = "100%";
+      const percent = Math.round((score/quiz.length)*100);
+      const end = document.getElementById("endScreen");
+      end.style.display = "block";
+      document.getElementById("endTitle").textContent = `${studentName}, you scored ${score}/${quiz.length} (${percent}%)`;
+      let message = "";
+      if(percent >= 90) message = "Excellent! You are showing strong three-dimensional MISA thinking.";
+      else if(percent >= 75) message = "Great work! Review any missed evidence-based questions and try again.";
+      else if(percent >= 60) message = "Good effort! Focus on using data from the stimulus in every answer.";
+      else message = "Keep going! Review the item sets, then retake the quiz. Use claim + evidence + reasoning.";
+      document.getElementById("endMessage").textContent = message;
+      board.unshift({name:studentName, score:score, total:quiz.length, percent:percent});
+      board = board.slice(0,5);
+      renderBoard();
+    }
+
+    function renderBoard(){
+      const lb = document.getElementById("leaderboard");
+      if(board.length === 0){
+        lb.innerHTML = "<li><span>No scores yet</span><span>—</span></li>";
+        return;
+      }
+      lb.innerHTML = board
+        .sort((a,b)=>b.percent-a.percent)
+        .map((entry,i)=>`<li><span>${i+1}. ${entry.name}</span><span>${entry.score}/${entry.total}</span></li>`)
+        .join("");
+    }
+
+    function restartQuiz(){
+      current = 0;
+      selected = null;
+      score = 0;
+      answered = false;
+      document.getElementById("scoreNow").textContent = score;
+      document.getElementById("scoreNote").textContent = "Answer items to build your score.";
+      document.getElementById("endScreen").style.display = "none";
+      document.getElementById("quizText").disabled = false;
+      loadQuiz();
+      document.getElementById("quiz").scrollIntoView({behavior:"smooth"});
+    }
+
+    function encouragementText(){
+      if(current === 0) return "Use the stimulus!";
+      if(current < 4) return "Nice evidence hunting!";
+      if(current < 8) return "You’re on a roll!";
+      return "Finish strong!";
+    }
+
+    function scoreNote(){
+      const attempted = current + 1;
+      const pct = score / attempted;
+      if(pct >= .85) return "Excellent accuracy so far!";
+      if(pct >= .65) return "Good progress — keep using evidence.";
+      return "Stay with it. Go back to the data each time.";
+    }
+
+    renderTopics();
+    renderPracticeSets();
+    loadQuiz();
+  </script>
+</body>
+</html>
